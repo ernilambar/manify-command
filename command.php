@@ -13,7 +13,7 @@ if ( ! class_exists( 'WP_CLI', false ) ) {
 
 $wpcli_manify_autoload = __DIR__ . '/vendor/autoload.php';
 
-if ( file_exists( $wpcli_manify_autoload ) ) {
+if ( ! class_exists( Manify_Command::class ) && file_exists( $wpcli_manify_autoload ) ) {
 	require_once $wpcli_manify_autoload;
 }
 
